@@ -1,0 +1,30 @@
+services:
+  tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /app
+    volumes:
+      - .:/app
+      - maven-repo:/root/.m2
+    command: mvn clean test
+
+  allure-report:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /app
+    volumes:
+      - .:/app
+      - maven-repo:/root/.m2
+    command: mvn allure:report
+
+  allure-ui:
+    image: nginx:1.27-alpine
+    ports:
+      - "9090:80"
+    volumes:
+      - ./target/site/allure-maven-plugin:/usr/share/nginx/html:ro
+
+volumes:
+  maven-repo:
