@@ -25,6 +25,7 @@ Thumbs.db
 *.log
 
 # Allure
+.allure/
 allure-results/
 allure-report/
 
